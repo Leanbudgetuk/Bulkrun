@@ -2,207 +2,186 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lean Budget UK • Store & Digital Guides</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body {
             background-color: #0B2416;
             color: #0B2416;
-            min-height: 100vh;
-            display: block;
-            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 16px 12px 40px 12px;
         }
-        .outer-wrapper {
-            background-color: #F8F6F0;
-            width: 100%;
-            max-width: 460px;
+        .store-container {
+            max-width: 440px;
             margin: 0 auto;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 50px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            background-color: #F8F6F0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding-bottom: 30px;
         }
-        header {
+        .header {
             background-color: #0B2416;
             color: #F8F6F0;
-            padding: 35px 20px;
             text-align: center;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
+            padding: 28px 16px;
+            border-bottom: 3px solid #2ECC71;
         }
-        .logo-circle {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
+        .logo {
+            font-size: 38px;
             background: #1B4D2E;
-            border: 3px solid #F8F6F0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 36px;
-            margin: 0 auto 14px auto;
+            width: 72px;
+            height: 72px;
+            line-height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 12px auto;
+            display: block;
         }
-        h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .badge { background: #2ECC71; color: #0B2416; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; }
-        .handle { font-size: 14px; color: #A0B3A2; margin-bottom: 10px; font-weight: 500; }
-        .tagline { font-size: 13px; color: #D0DDD2; max-width: 320px; margin: 0 auto; line-height: 1.4; }
+        h1 { font-size: 22px; margin: 0 0 4px 0; font-weight: 800; }
+        .handle { font-size: 14px; color: #2ECC71; font-weight: bold; margin-bottom: 8px; }
+        .bio { font-size: 13px; color: #D0DDD2; line-height: 1.4; margin: 0; }
         
-        .products-list {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .products {
+            padding: 16px;
         }
         .card {
             background: #FFFFFF;
-            border: 1px solid #E2E8E3;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(11, 36, 22, 0.05);
+            border: 1px solid #D2D7D3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
         }
-        .card-tag {
+        .tag {
             display: inline-block;
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            padding: 3px 8px;
+            padding: 2px 6px;
             border-radius: 4px;
             margin-bottom: 8px;
         }
-        .tag-bestseller { background: #FFF3CD; color: #856404; }
+        .tag-best { background: #FFF3CD; color: #856404; }
         .tag-new { background: #E1F5FE; color: #0288D1; }
-        .tag-bundle { background: #D4EDDA; color: #155724; }
+        .tag-bundle { background: #D4EDDA; color: #155724; border: 1px solid #2ECC71; }
         .tag-free { background: #E2E8F0; color: #4A5568; }
         
-        h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: #0B2416; }
-        p.desc { font-size: 13px; color: #556B5B; line-height: 1.4; margin-bottom: 14px; }
+        h3 { font-size: 16px; margin: 0 0 6px 0; color: #0B2416; }
+        p { font-size: 13px; color: #556B5B; line-height: 1.4; margin: 0 0 12px 0; }
         
-        .price-row {
+        .price-line {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            margin-bottom: 14px;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 800;
+            font-size: 16px;
         }
-        .price { font-size: 18px; font-weight: 800; color: #0B2416; }
-        .was-price { font-size: 12px; text-decoration: line-through; color: #A0AEC0; font-weight: normal; margin-left: 6px; }
-        .discount { font-size: 11px; color: #E53E3E; font-weight: bold; margin-left: 6px; }
+        .original-price { font-size: 12px; text-decoration: line-through; color: #888; font-weight: normal; }
         
         .btn {
             display: block;
             text-align: center;
-            width: 100%;
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: 700;
+            background: #0B2416;
+            color: #F8F6F0;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
             font-size: 14px;
             text-decoration: none;
-            transition: opacity 0.2s;
         }
-        .btn-primary { background: #0B2416; color: #F8F6F0; }
-        .btn-bundle { background: #2ECC71; color: #0B2416; }
-        .btn-secondary { background: #F8F6F0; color: #0B2416; border: 1px solid #D2D7D3; }
-        .btn:active { opacity: 0.85; }
-
-        .audio-preview {
-            display: flex;
-            align-items: center;
-            background: #F4F6F4;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            gap: 10px;
+        .btn-bundle {
+            background: #2ECC71;
+            color: #0B2416;
         }
-        .audio-icon { font-size: 16px; }
-        .audio-bar { flex-grow: 1; height: 4px; background: #CBD5E0; border-radius: 2px; }
-        .audio-progress { width: 35%; height: 100%; background: #0B2416; border-radius: 2px; }
-        .audio-time { font-size: 11px; color: #718096; }
-
-        footer {
+        .btn-free {
+            background: #F8F6F0;
+            color: #0B2416;
+            border: 1px solid #0B2416;
+        }
+        
+        .footer {
             text-align: center;
-            margin-top: auto;
-            padding: 24px 20px;
+            padding: 10px;
         }
-        .social-link {
+        .insta-btn {
             display: inline-block;
             background: #0B2416;
             color: #F8F6F0;
             padding: 10px 20px;
-            border-radius: 25px;
+            border-radius: 20px;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: bold;
             text-decoration: none;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-        .footer-note { font-size: 11px; color: #718096; }
+        .secure { font-size: 11px; color: #718096; margin: 0; }
     </style>
 </head>
 <body>
 
-<div class="outer-wrapper">
-    <header>
-        <div class="logo-circle">🛒</div>
-        <h1>Lean Budget UK <span class="badge">Verified</span></h1>
+<div class="store-container">
+    <div class="header">
+        <span class="logo">🛒</span>
+        <h1>Lean Budget UK</h1>
         <div class="handle">@leanbudgetuk</div>
-        <div class="tagline">Hit 3,000 kcal on a £15–£25 UK budget • Supermarket Guides for Aldi, Lidl & Tesco</div>
-    </header>
+        <p class="bio">Hit 3,000 kcal on a £15–£25 UK budget • Supermarket Guides (Aldi, Lidl, Tesco)</p>
+    </div>
 
-    <div class="products-list">
-        <!-- EBOOK -->
+    <div class="products">
+        <!-- PRODUCT 1 -->
         <div class="card">
-            <span class="card-tag tag-bestseller">Best Seller</span>
+            <span class="tag tag-best">BEST SELLER</span>
             <h3>The £25/Week Bulk Guide (Ebook)</h3>
-            <p class="desc">Complete 3,000–4,000 kcal/day meal plans, Aldi & Tesco supermarket shopping lists, high-calorie budget recipes, and calorie swaps.</p>
-            <div class="price-row">
-                <div class="price">£4.99</div>
+            <p>Complete 3,000–4,000 kcal/day meal plans, supermarket shopping lists & calorie-dense budget recipes.</p>
+            <div class="price-line">
+                <span>Price</span>
+                <span>£4.99</span>
             </div>
-            <a href="https://instagram.com/leanbudgetuk" class="btn btn-primary">GET THE EBOOK ➔</a>
+            <a href="https://instagram.com/leanbudgetuk" class="btn">GET THE EBOOK ➔</a>
         </div>
 
-        <!-- AUDIOBOOK -->
+        <!-- PRODUCT 2 -->
         <div class="card">
-            <span class="card-tag tag-new">Audiobook</span>
+            <span class="tag tag-new">AUDIOBOOK</span>
             <h3>The Bulk Guide: Audiobook Edition</h3>
-            <p class="desc">Listen on the go! Full spoken guide to UK budget bulking, supermarket shopping walkthroughs, and kitchen prep hacks.</p>
-            <div class="audio-preview">
-                <span class="audio-icon">🔊</span>
-                <div class="audio-bar"><div class="audio-progress"></div></div>
-                <span class="audio-time">0:45 / 1:20 min sample</span>
+            <p>Listen on the go! Spoken walkthrough of budget bulking, supermarket hacks, and kitchen prep tips.</p>
+            <div class="price-line">
+                <span>Price</span>
+                <span>£6.99</span>
             </div>
-            <div class="price-row">
-                <div class="price">£6.99</div>
-            </div>
-            <a href="https://instagram.com/leanbudgetuk" class="btn btn-primary">GET THE AUDIOBOOK ➔</a>
+            <a href="https://instagram.com/leanbudgetuk" class="btn">GET THE AUDIOBOOK ➔</a>
         </div>
 
-        <!-- BUNDLE -->
+        <!-- PRODUCT 3 -->
         <div class="card" style="border: 2px solid #2ECC71;">
-            <span class="card-tag tag-bundle">Best Value Bundle</span>
+            <span class="tag tag-bundle">BEST VALUE BUNDLE</span>
             <h3>The Ultimate Bulk Bundle (Ebook + Audiobook)</h3>
-            <p class="desc">Get both the Ebook & Audiobook editions, plus printable shopping checklists and a calorie tracker template.</p>
-            <div class="price-row">
-                <div class="price">£9.99 <span class="was-price">£11.98</span><span class="discount">Save 16%</span></div>
+            <p>Get both the Ebook & Audiobook, plus printable shopping lists and calorie tracker templates.</p>
+            <div class="price-line">
+                <span>Price</span>
+                <span>£9.99 <span class="original-price">£11.98</span></span>
             </div>
             <a href="https://instagram.com/leanbudgetuk" class="btn btn-bundle">GET THE BUNDLE (BEST VALUE) ➔</a>
         </div>
 
-        <!-- FREE RESOURCE -->
+        <!-- PRODUCT 4 -->
         <div class="card">
-            <span class="card-tag tag-free">Free Download</span>
+            <span class="tag tag-free">FREE DOWNLOAD</span>
             <h3>FREE 7-Day £15 Bulk Shopping List</h3>
-            <p class="desc">The exact breakdown of what to buy at Aldi & Tesco to hit 3,000 kcal/day for just £15 for the week.</p>
-            <div class="price-row">
-                <div class="price">FREE</div>
+            <p>The exact shopping list to hit 3,000 kcal/day at Aldi & Tesco for £15/week.</p>
+            <div class="price-line">
+                <span>Price</span>
+                <span>FREE</span>
             </div>
-            <a href="https://instagram.com/leanbudgetuk" class="btn btn-secondary">DOWNLOAD FREE PDF ➔</a>
+            <a href="https://instagram.com/leanbudgetuk" class="btn btn-free">DOWNLOAD FREE PDF ➔</a>
         </div>
     </div>
 
-    <footer>
-        <a href="https://instagram.com/leanbudgetuk" class="social-link" target="_blank">📸 Follow @leanbudgetuk on Instagram</a>
-        <p class="footer-note">Secure checkout • Instant digital download 🛒</p>
-    </footer>
+    <div class="footer">
+        <a href="https://instagram.com/leanbudgetuk" class="insta-btn">📸 Follow on Instagram</a>
+        <p class="secure">Secure checkout • Instant digital download 🛒</p>
+    </div>
 </div>
 
 </body>
