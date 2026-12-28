@@ -2,331 +2,105 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Lean Budget UK: Bulk Run!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lean Budget UK • Store & Digital Guides</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
         body {
-            background-color: #05120B;
-            color: #F8F6F0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            overflow: hidden;
-            touch-action: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        #game-container {
-            width: 100%;
-            max-width: 420px;
-            height: 100vh;
-            background-color: #0B2416;
-            border: 3px solid #F8F6F0;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-        #hud {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 16px;
-            background: rgba(5, 18, 11, 0.95);
-            border-bottom: 2px solid #F8F6F0;
-            z-index: 10;
-        }
-        .stat { text-align: center; }
-        .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #A0B3A2; }
-        .stat-value { font-size: 18px; font-weight: bold; color: #F8F6F0; }
-        .stat-value.danger { color: #FF4D4D; }
-        canvas {
-            flex-grow: 1;
-            display: block;
-            background: linear-gradient(180deg, #0B2416 0%, #07190F 100%);
-            width: 100%;
-            height: 100%;
-        }
-        #screen-start, #screen-over {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 18, 11, 0.95);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 24px;
-            z-index: 20;
-        }
-        #screen-over { display: none; }
-        h1 { font-size: 28px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; color: #F8F6F0; }
-        h2 { font-size: 18px; color: #A0B3A2; margin-bottom: 24px; }
-        p { font-size: 14px; line-height: 1.4; margin-bottom: 20px; color: #D0DDD2; max-width: 320px; }
-        .btn {
             background-color: #F8F6F0;
             color: #0B2416;
-            border: none;
-            padding: 16px 32px;
-            font-size: 18px;
-            font-weight: bold;
-            text-transform: uppercase;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            touch-action: manipulation;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 0;
         }
-        .btn-link {
-            background-color: #2ECC71;
-            color: #05120B;
-            margin-top: 12px;
-            font-size: 14px;
-            padding: 12px 20px;
-        }
-        #controls-hint {
-            position: absolute;
-            bottom: 20px;
+        .container {
             width: 100%;
+            max-width: 450px;
+            background: #F8F6F0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 40px;
+        }
+        header {
+            background-color: #0B2416;
+            color: #F8F6F0;
+            padding: 30px 20px;
             text-align: center;
-            font-size: 12px;
-            color: #A0B3A2;
-            pointer-events: none;
-            opacity: 0.7;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
         }
-    </style>
-</head>
-<body>
-
-<div id="game-container">
-    <div id="hud">
-        <div class="stat">
-            <div class="stat-label">Calories</div>
-            <div id="kcal-display" class="stat-value">0 kcal</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">Budget Left</div>
-            <div id="cash-display" class="stat-value">£15.00</div>
-        </div>
-    </div>
-
-    <canvas id="gameCanvas"></canvas>
-    <div id="controls-hint">DRAG / TAP TO MOVE TROLLEY</div>
-
-    <!-- START SCREEN -->
-    <div id="screen-start">
-        <h1>LEAN BUDGET UK</h1>
-        <h2>BULK RUN 🛒</h2>
-        <p>Catch cheap UK bulk items! Reach <b>3,000 kcal</b> before spending your <b>£15.00 budget</b>.</p>
-        <p style="font-size: 12px; color: #2ECC71;">
-            👍 Oats (+120 kcal, 20p) • Eggs (+90 kcal, 15p) • Bananas (+70 kcal, 12p)<br>
-            ❌ Dodge Overpriced £12 Meal Preps & £3.50 Bars!
-        </p>
-        <button class="btn" id="start-btn">START RUN</button>
-    </div>
-
-    <!-- GAME OVER SCREEN -->
-    <div id="screen-over">
-        <h1 id="over-title">GAME OVER</h1>
-        <h2 id="over-subtitle">YOU RAN OUT OF CASH!</h2>
-        <p id="over-summary">You reached 0 kcal on £15.00.</p>
-        <button class="btn" id="again-btn">PLAY AGAIN</button>
-        <button class="btn btn-link" onclick="window.open('https://instagram.com/leanbudgetuk', '_blank')">GET THE £25/WK BULK GUIDE ↗</button>
-    </div>
-</div>
-
-<script>
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-const kcalDisplay = document.getElementById('kcal-display');
-const cashDisplay = document.getElementById('cash-display');
-const startScreen = document.getElementById('screen-start');
-const overScreen = document.getElementById('screen-over');
-const overTitle = document.getElementById('over-title');
-const overSubtitle = document.getElementById('over-subtitle');
-const overSummary = document.getElementById('over-summary');
-
-const startBtn = document.getElementById('start-btn');
-const againBtn = document.getElementById('again-btn');
-
-let gameWidth = 360, gameHeight = 500;
-function resizeCanvas() {
-    gameWidth = canvas.clientWidth || 360;
-    gameHeight = canvas.clientHeight || 500;
-    canvas.width = gameWidth;
-    canvas.height = gameHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-setTimeout(resizeCanvas, 200);
-
-let gameRunning = false;
-let kcal = 0;
-let budget = 15.00;
-const playerWidth = 70;
-const playerHeight = 45;
-let playerX = (gameWidth - playerWidth) / 2;
-let items = [];
-let itemSpawnTimer = 0;
-let itemSpawnRate = 50;
-let speedMultiplier = 1;
-
-let touchX = null;
-
-function handleTouch(e) {
-    if (e.touches && e.touches[0]) {
-        touchX = e.touches[0].clientX;
-    }
-}
-
-canvas.addEventListener('touchstart', handleTouch, { passive: true });
-canvas.addEventListener('touchmove', handleTouch, { passive: true });
-canvas.addEventListener('touchend', () => { touchX = null; }, { passive: true });
-
-canvas.addEventListener('mousedown', (e) => { touchX = e.clientX; });
-canvas.addEventListener('mousemove', (e) => { if (touchX !== null) touchX = e.clientX; });
-canvas.addEventListener('mouseup', () => { touchX = null; });
-
-const itemTypes = [
-    { name: "Oats", kcal: 120, cost: 0.20, color: "#F5E6C4", good: true, emoji: "🥣" },
-    { name: "Eggs", kcal: 90, cost: 0.15, color: "#FFF2CC", good: true, emoji: "🥚" },
-    { name: "Banana", kcal: 70, cost: 0.12, color: "#FFEB3B", good: true, emoji: "🍌" },
-    { name: "Peanut Butter", kcal: 180, cost: 0.35, color: "#D2B48C", good: true, emoji: "🥜" },
-    { name: "Overpriced Bar", kcal: 80, cost: 3.50, color: "#FF4D4D", good: false, emoji: "🍫" },
-    { name: "£12 Meal Prep", kcal: 200, cost: 12.00, color: "#E74C3C", good: false, emoji: "🍱" }
-];
-
-function startGame() {
-    resizeCanvas();
-    startScreen.style.display = 'none';
-    overScreen.style.display = 'none';
-    kcal = 0;
-    budget = 15.00;
-    items = [];
-    playerX = (gameWidth - playerWidth) / 2;
-    gameRunning = true;
-    updateHUD();
-    requestAnimationFrame(gameLoop);
-}
-
-// Mobile touch and click binding
-startBtn.addEventListener('click', startGame);
-startBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); }, { passive: false });
-
-againBtn.addEventListener('click', startGame);
-againBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startGame(); }, { passive: false });
-
-function endGame(won) {
-    gameRunning = false;
-    overScreen.style.display = 'flex';
-    if (won) {
-        overTitle.textContent = "🏆 SUCCESS! 🏆";
-        overSubtitle.textContent = "BULK TARGET REACHED!";
-        overSubtitle.style.color = "#2ECC71";
-        overSummary.innerHTML = `You hit <b>${kcal} kcal</b> with <b>£${budget.toFixed(2)}</b> left!<br>You know your UK budget math.`;
-    } else {
-        overTitle.textContent = "GAME OVER";
-        overSubtitle.textContent = "YOU RAN OUT OF MONEY!";
-        overSubtitle.style.color = "#FF4D4D";
-        overSummary.innerHTML = `You only hit <b>${kcal} kcal</b> before going broke.<br>Dodge the £12 meal preps!`;
-    }
-}
-
-function updateHUD() {
-    kcalDisplay.textContent = `${kcal} kcal`;
-    cashDisplay.textContent = `£${budget.toFixed(2)}`;
-    if (budget < 3.00) {
-        cashDisplay.classList.add('danger');
-    } else {
-        cashDisplay.classList.remove('danger');
-    }
-}
-
-function gameLoop() {
-    if (!gameRunning) return;
-
-    ctx.clearRect(0, 0, gameWidth, gameHeight);
-
-    // Smooth movement towards touch
-    if (touchX !== null) {
-        const rect = canvas.getBoundingClientRect();
-        const targetX = (touchX - rect.left) - playerWidth / 2;
-        playerX += (targetX - playerX) * 0.25;
-    }
-    playerX = Math.max(10, Math.min(gameWidth - playerWidth - 10, playerX));
-
-    // Spawn items
-    itemSpawnTimer++;
-    if (itemSpawnTimer > itemSpawnRate) {
-        itemSpawnTimer = 0;
-        const type = itemTypes[Math.floor(Math.random() * itemTypes.length)];
-        items.push({
-            x: Math.random() * (gameWidth - 40) + 20,
-            y: -30,
-            type: type,
-            speed: (3 + Math.random() * 2) * speedMultiplier
-        });
-    }
-
-    // Move & draw items
-    const playerY = gameHeight - playerHeight - 20;
-    for (let i = items.length - 1; i >= 0; i--) {
-        const item = items[i];
-        item.y += item.speed;
-
-        ctx.fillStyle = item.type.color;
-        ctx.beginPath();
-        ctx.arc(item.x, item.y, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = item.type.good ? '#2ECC71' : '#FF4D4D';
-        ctx.stroke();
-
-        ctx.font = '16px serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(item.type.emoji, item.x, item.y);
-
-        // Check catch
-        if (item.y >= playerY - 10 && item.y <= playerY + playerHeight &&
-            item.x >= playerX - 10 && item.x <= playerX + playerWidth + 10) {
-            
-            kcal += item.type.kcal;
-            budget -= item.type.cost;
-            updateHUD();
-
-            items.splice(i, 1);
-
-            if (budget <= 0 && kcal < 3000) {
-                endGame(false);
-                return;
-            }
-            if (kcal >= 3000) {
-                endGame(true);
-                return;
-            }
-            continue;
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 12px;
         }
-
-        if (item.y > gameHeight + 20) {
-            items.splice(i, 1);
+        .logo {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #1B4D2E;
+            border: 3px solid #F8F6F0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
         }
-    }
-
-    // Draw trolley
-    ctx.fillStyle = '#F8F6F0';
-    ctx.fillRect(playerX, playerY + 10, playerWidth, playerHeight - 15);
-    ctx.fillStyle = '#05120B';
-    ctx.fillRect(playerX + 4, playerY + 12, playerWidth - 8, playerHeight - 22);
-
-    ctx.fillStyle = '#F8F6F0';
-    ctx.beginPath();
-    ctx.arc(playerX + 15, playerY + playerHeight - 5, 6, 0, Math.PI * 2);
-    ctx.arc(playerX + playerWidth - 15, playerY + playerHeight - 5, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#F8F6F0';
-    ctx.beginPath();
-    ctx.moveTo(playerX + 5, playerY + 10);
-    ctx.lineTo(playerX + 5, playerY);
-    ctx.lineTo(playerX + 18, playerY
+        h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .badge { background: #2ECC71; color: #0B2416; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 10px; text-transform: uppercase; }
+        .handle { font-size: 14px; color: #A0B3A2; margin-bottom: 8px; }
+        .tagline { font-size: 13px; color: #D0DDD2; max-width: 340px; margin: 0 auto; line-height: 1.4; }
+        
+        .products {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8E3;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(11, 36, 22, 0.04);
+            position: relative;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+        .tag-bestseller { background: #FFF3CD; color: #856404; }
+        .tag-new { background: #E1F5FE; color: #0288D1; }
+        .tag-bundle { background: #D4EDDA; color: #155724; }
+        .tag-free { background: #E2E8F0; color: #4A5568; }
+        
+        h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #0B2416; }
+        p.desc { font-size: 13px; color: #556B5B; line-height: 1.4; margin-bottom: 12px; }
+        
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .price { font-size: 18px; font-weight: 800; color: #0B2416; }
+        .was-price { font-size: 12px; text-decoration: line-through; color: #A0AEC0; font-weight: normal; margin-left: 6px; }
+        .discount { font-size: 11px; color: #E53E3E; font-weight: bold; margin-left: 6px; }
+        
+        .btn {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background
